@@ -1,0 +1,21 @@
+name: Light report
+description: Tell us whether your light works
+labels: [light-report]
+body:
+  - type: input
+    id: light
+    attributes: {label: "Name on the light or box", placeholder: "Cliq, Rayo, SBL…"}
+    validations: {required: true}
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options: ["Everything worked", "Connected, but something was wrong", "Found but would not connect", "Light not in the list"]
+    validations: {required: true}
+  - type: input
+    id: env
+    attributes: {label: "Device and browser", placeholder: "Pixel 9, Chrome"}
+    validations: {required: true}
+  - type: textarea
+    id: log
+    attributes: {label: "Log from the page", render: text}

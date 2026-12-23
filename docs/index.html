@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cliq Cliq Hooray: Cliq bike light app (HauteGrid, SmartGrid, SBL Plus)</title>
+<meta name="description" content="Your Cliq or Rayo smart bike tail light has an app again! Free, unofficial replacement for HauteGrid, SmartGrid and SBL Plus. No account needed.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#c8102e">
+<link rel="canonical" href="https://alekslinde.github.io/cliq-cliq-hooray/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cliq Cliq Hooray">
+<meta property="og:title" content="Cliq Cliq Hooray: the replacement app for Cliq and Rayo bike lights">
+<meta property="og:description" content="Your smart tail light has an app again. Works in place of HauteGrid, SmartGrid and SBL Plus. Free, unofficial, no account.">
+<meta property="og:url" content="https://alekslinde.github.io/cliq-cliq-hooray/">
+<meta property="og:image" content="https://alekslinde.github.io/cliq-cliq-hooray/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Cliq bike light wearing a party hat">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Cliq Cliq Hooray","applicationCategory":"UtilitiesApplication","operatingSystem":"Android, Windows, macOS, ChromeOS","browserRequirements":"Requires a browser with Web Bluetooth, such as Chrome or Edge","description":"Unofficial open-source app for Cliq and Rayo smart bike tail lights. A replacement for the discontinued HauteGrid, SmartGrid and SBL Plus apps.","keywords":"Cliq bike light app, Rayo tail light, Hauteworks, HauteGrid, SmartGrid, SBL Plus, SBL+, Smart Bike Lights","url":"https://alekslinde.github.io/cliq-cliq-hooray/","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+<header class="bar"><h1>Cliq Cliq Hooray <small>The app for Cliq and Rayo bike lights</small></h1></header>
+
+<main id="app">
+  <div class="stage">
+    <div class="top"><b id="lightname">Not connected</b><span id="batteryRow" hidden>Battery <b id="battery">…</b></span></div>
+    <div class="light" id="light3d" role="group" aria-label="Choose an LED"><button class="led" id="led0" data-i="0"></button><button class="led" id="led1" data-i="1"></button><button class="led" id="led2" data-i="2"></button></div>
+    <button id="connect" class="main">Connect my light</button>
+    <button id="power" aria-pressed="false" hidden>Light on</button>
+    <p id="msg" class="msg" role="status"></p>
+    <div class="row mid"><button id="undo" disabled>Undo</button><button id="disconnect" hidden>Disconnect</button><button id="copylink" hidden>Copy page link</button></div>
+  </div>
+  <div class="controls">
+    <section>
+      <div class="seg tabs" role="group" aria-label="Mode" id="mode"><button data-v="0">Mode 1</button><button data-v="1">Mode 2</button><button data-v="2">Mode 3</button><button data-v="3">Mode 4</button></div>
+      <p class="hint" id="hint">Try it out, then connect your light to use it for real.</p>
+      <h2>Quick looks</h2>
+      <div class="looks" id="looks"></div>
+      <h2>Fine-tune</h2>
+      <div class="field"><span id="whichL">LED</span><div class="seg" role="group" aria-labelledby="whichL" id="which"><button data-v="all">All</button><button data-v="0">Top</button><button data-v="1">Middle</button><button data-v="2">Bottom</button></div></div>
+      <div class="field"><span><span id="patternL">Pattern</span><span id="mixed" hidden>Mixed</span></span><div class="patterns" role="group" aria-labelledby="patternL" id="pattern"></div></div>
+      <label class="field"><span>Brightness <output id="brightOut" for="bright"></output></span><input type="range" id="bright"></label>
+    </section>
+    <section>
+      <label class="switch"><span>Brake light<small>Flares when you slow down</small></span><input type="checkbox" role="switch" id="brake"></label>
+      <div id="brakeNew">
+      <div class="field"><span id="sensitivityL">Sensitivity</span><div class="seg" role="group" aria-labelledby="sensitivityL" id="sensitivity"><button data-v="0">Low</button><button data-v="1">Mid</button><button data-v="2">High</button></div></div>
+      <div class="field"><span id="durationL">Duration</span><div class="seg" role="group" aria-labelledby="durationL" id="duration"><button data-v="0">Short</button><button data-v="1">Normal</button><button data-v="2">Long</button></div></div>
+      <div class="field"><span id="brakeBrightnessL">Brightness</span><div class="seg" role="group" aria-labelledby="brakeBrightnessL" id="brakeBrightness"><button data-v="2">Low</button><button data-v="1">Mid</button><button data-v="0">High</button></div></div>
+      <div class="field"><span id="brakePatternL">Pattern</span><div class="seg" role="group" aria-labelledby="brakePatternL" id="brakePattern"><button data-v="0">Static</button><button data-v="1">Burst</button><button data-v="3">Blink</button></div></div>
+      </div>
+      <label class="switch"><span>Group sync<small>Flash in time with lights nearby</small></span><input type="checkbox" role="switch" id="sync"></label>
+    </section>
+    <section><h2>For all modes</h2>
+      <label class="switch"><span>Eco mode<small>Dims to stretch a low battery</small></span><input type="checkbox" role="switch" id="eco"></label>
+      <label class="switch"><span>Auto sleep<small>Off after about 30 seconds without movement</small></span><input type="checkbox" role="switch" id="sleep"></label>
+      <label class="switch"><span>Theft alert<small>Shows a warning here if the bike moves</small></span><input type="checkbox" role="switch" id="theft"></label>
+    </section>
+    <section id="own" hidden><h2>Pairing and name</h2>
+      <p>Paired to a phone: <b id="paired"></b></p>
+      <button id="unpair">Clear phone pairing</button>
+      <div class="field"><label for="name">Rename the light</label><div class="row"><input type="text" id="name" autocomplete="off"><button id="rename">Rename</button></div></div>
+      <button id="reset" class="danger">Factory reset</button>
+    </section>
+    <details><summary>Troubleshooting</summary>
+      <div class="field"><span id="fwL">Light’s firmware (change only if settings look wrong)</span><div class="seg" role="group" aria-labelledby="fwL" id="fw"><button data-v="new">3.0 or newer</button><button data-v="old">Older</button></div></div>
+      <p>Connection log</p><pre id="log" tabindex="0"></pre><button id="copylog">Copy log</button>
+    </details>
+  </div>
+</main>
+<dialog id="ask"><form method="dialog"><h2>Factory reset?</h2><p>This erases your modes and settings on the light. Afterwards, switch the light on once with its button.</p><div class="row"><button value="yes" class="danger">Erase and reset</button><button value="no" autofocus>Keep my settings</button></div></form></dialog>
+<footer class="help">
+  <h2>Help with Cliq and Rayo lights</h2>
+  <details><summary>How do I connect my light?</summary><p>Use Chrome or Edge on Android or a computer, or the Bluefy browser on iPhone and iPad. Turn the light on with its button, press <b>Connect my light</b> and pick it from the list. The list shows every Bluetooth device nearby.</p></details>
+  <details><summary>Does this replace HauteGrid, SmartGrid and SBL Plus?</summary><p>Yes. It’s for the tail light first sold as the <b>Rayo</b> and later as the <b>Cliq</b>, by <b>Hauteworks</b> and <b>Smart Bike Lights (SBL)</b>. Its apps were called <b>HauteGrid</b>, <b>SmartGrid</b> on Android, and then <b>SBL Plus (SBL+)</b>. The Farina front light isn’t supported yet.</p></details>
+  <details><summary>How do I factory reset a Cliq bike light?</summary><p>Tap the button twice, then press and hold it. This erases your custom modes. Then switch the light on once, because Bluetooth stays off until you do.</p></details>
+  <details><summary>Why is my Cliq light showing solid blue?</summary><p>We haven’t found an official explanation. Unplug it first, in case it’s a charging light. Then turn off Bluetooth on every phone or tablet that has used it, in case one is still connected.</p></details>
+  <details><summary>Why couldn’t the old app find my light?</summary><p>The old apps hid lights that were paired to a different phone. Connect here and choose <b>Clear phone pairing</b>, or factory reset the light.</p></details>
+  <details><summary>Can I install it or use it offline?</summary><p>Yes. Choose <b>Install app</b> or <b>Add to Home screen</b> in your browser. There’s no account.</p></details>
+  <details><summary>Can it update the light’s firmware?</summary><p>No, on purpose. The original update server no longer answers, so starting an update could leave the light stuck.</p></details>
+  <p class="hint">Early version, tested on a simulated light but not yet on a real one. <a href="https://github.com/alekslinde/cliq-cliq-hooray/issues/new/choose">Tell us how yours did</a>.</p>
+  <p class="hint">Unofficial and open source. Not affiliated with Hauteworks or Smart Bike Lights. <a href="https://github.com/alekslinde/cliq-cliq-hooray">Source code</a></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body></html>
