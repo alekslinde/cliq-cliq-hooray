@@ -40,4 +40,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-MIT. Not affiliated with or endorsed by Hauteworks or Smart Bike Lights. Product names belong to their owners.
+Made by [Aleks Linde](https://alekslinde.com/). MIT. Not affiliated with or endorsed by Hauteworks or Smart Bike Lights. Product names belong to their owners.

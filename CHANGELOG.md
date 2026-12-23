@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Calmer look: neutral colours, softer and slower animations.
 - Clearer instructions for iPhone, iPad and Android, with a direct link to Bluefy.
 
 ## 0.1.0

@@ -14,7 +14,7 @@ const className = (pattern) => (P.PATTERNS[pattern] || 'Constant').toLowerCase()
 const press = (id, value) => $(id).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === String(value)));
 
 $('pattern').innerHTML = P.PATTERNS.map((n, v) => `<button data-v="${v}">${n}</button>`).join('');
-$('looks').innerHTML = LOOKS.map(([n, ps], i) => `<button data-v="${i}"><span class="mini">${ps.map((p) => `<span class="led ${className(p)}"></span>`).join('')}</span>${n}</button>`).join('');
+$('looks').innerHTML = LOOKS.map(([n, ps], i) => `<button data-v="${i}">${n}<small>${new Set(ps).size > 1 ? 'A bit of each' : P.PATTERNS[ps[0]]}</small></button>`).join('');
 
 function send(cmd, payload = [], reply = true) {
   const job = queue.then(async () => {
@@ -181,12 +181,12 @@ function disconnected() {
   pretend(message);
 }
 function hooray() {
-  for (let i = 0; i < 36; i++) {
+  for (let i = 0; i < 14; i++) {
     const bit = document.createElement('i');
     bit.className = 'confetti';
-    bit.style.cssText = `left:${Math.random() * 100}%;background:${['#ffd23f', '#ff9fb2', '#fff'][i % 3]};animation-delay:${Math.random()}s`;
+    bit.style.cssText = `left:${Math.random() * 100}%;background:${['#ffd23f', '#f3f1ec', '#9fc6c1'][i % 3]};animation-delay:${Math.random()}s`;
     document.body.append(bit);
-    setTimeout(() => bit.remove(), 3700);
+    setTimeout(() => bit.remove(), 4500);
   }
 }
 
