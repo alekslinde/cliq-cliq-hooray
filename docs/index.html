@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="A Cliq bike light wearing a party hat">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Cliq Cliq Hooray","applicationCategory":"UtilitiesApplication","operatingSystem":"Android, Windows, macOS, ChromeOS","browserRequirements":"Requires a browser with Web Bluetooth, such as Chrome or Edge","description":"Unofficial open-source app for Cliq and Rayo smart bike tail lights. A replacement for the discontinued HauteGrid, SmartGrid and SBL Plus apps.","keywords":"Cliq bike light app, Rayo tail light, Hauteworks, HauteGrid, SmartGrid, SBL Plus, SBL+, Smart Bike Lights","url":"https://alekslinde.github.io/cliq-cliq-hooray/","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Cliq Cliq Hooray","applicationCategory":"UtilitiesApplication","operatingSystem":"Android, Windows, macOS, ChromeOS, iOS, iPadOS","browserRequirements":"Requires a browser with Web Bluetooth, such as Chrome or Edge, or Bluefy on iPhone and iPad","description":"Unofficial open-source app for Cliq and Rayo smart bike tail lights. A replacement for the discontinued HauteGrid, SmartGrid and SBL Plus apps.","keywords":"Cliq bike light app, Rayo tail light, Hauteworks, HauteGrid, SmartGrid, SBL Plus, SBL+, Smart Bike Lights","url":"https://alekslinde.github.io/cliq-cliq-hooray/","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 </head>
 <body>
@@ -33,6 +33,7 @@
     <div class="top"><b id="lightname">Not connected</b><span id="batteryRow" hidden>Battery <b id="battery">…</b></span></div>
     <div class="light" id="light3d" role="group" aria-label="Choose an LED"><button class="led" id="led0" data-i="0"></button><button class="led" id="led1" data-i="1"></button><button class="led" id="led2" data-i="2"></button></div>
     <button id="connect" class="main">Connect my light</button>
+    <a id="bluefy" class="button main" href="https://apps.apple.com/app/bluefy-web-ble-browser/id1492822055" hidden>Get Bluefy (free)</a>
     <button id="power" aria-pressed="false" hidden>Light on</button>
     <p id="msg" class="msg" role="status"></p>
     <div class="row mid"><button id="undo" disabled>Undo</button><button id="disconnect" hidden>Disconnect</button><button id="copylink" hidden>Copy page link</button></div>
@@ -78,12 +79,18 @@
 <dialog id="ask"><form method="dialog"><h2>Factory reset?</h2><p>This erases your modes and settings on the light. Afterwards, switch the light on once with its button.</p><div class="row"><button value="yes" class="danger">Erase and reset</button><button value="no" autofocus>Keep my settings</button></div></form></dialog>
 <footer class="help">
   <h2>Help with Cliq and Rayo lights</h2>
-  <details><summary>How do I connect my light?</summary><p>Use Chrome or Edge on Android or a computer, or the Bluefy browser on iPhone and iPad. Turn the light on with its button, press <b>Connect my light</b> and pick it from the list. The list shows every Bluetooth device nearby.</p></details>
+  <details id="helpios"><summary>How do I connect on iPhone or iPad?</summary><p>Use <a href="https://apps.apple.com/app/bluefy-web-ble-browser/id1492822055">Bluefy</a>, a free browser from the App Store. Safari can’t connect to the light, and neither can Chrome, Edge or Firefox on an iPhone or iPad, because Apple doesn’t support Bluetooth on web pages.</p>
+    <ol><li>Install Bluefy and allow it to use Bluetooth.</li><li>Open this page in Bluefy. <b>Copy page link</b> above saves typing.</li><li>Turn the light on with its button, press <b>Connect my light</b> and pick it from the list.</li></ol>
+    <p>Adding this page to your Home Screen from Safari won’t work with your light. Bookmark it in Bluefy instead.</p></details>
+  <details id="helpandroid"><summary>How do I connect on Android?</summary><p>Use Chrome, Edge or Samsung Internet. Firefox can’t connect, and neither can a page opened inside another app, such as Facebook.</p>
+    <ol><li>Turn on Bluetooth on your phone, and turn the light on with its button.</li><li>Press <b>Connect my light</b>. If Android asks, let the browser find nearby devices.</li><li>Pick your light from the list. There’s no need to pair it in Android’s Bluetooth settings first.</li></ol>
+    <p>Nothing in the list? Check that your browser has the <b>Nearby devices</b> permission in Android’s settings. On Android 11 or older, it needs <b>Location</b> instead, with location switched on.</p></details>
+  <details><summary>How do I connect on a computer?</summary><p>Use Chrome or Edge on a computer with Bluetooth. Safari and Firefox can’t connect. Turn the light on, press <b>Connect my light</b> and pick it from the list. The list shows every Bluetooth device nearby.</p></details>
   <details><summary>Does this replace HauteGrid, SmartGrid and SBL Plus?</summary><p>Yes. It’s for the tail light first sold as the <b>Rayo</b> and later as the <b>Cliq</b>, by <b>Hauteworks</b> and <b>Smart Bike Lights (SBL)</b>. Its apps were called <b>HauteGrid</b>, <b>SmartGrid</b> on Android, and then <b>SBL Plus (SBL+)</b>. The Farina front light isn’t supported yet.</p></details>
   <details><summary>How do I factory reset a Cliq bike light?</summary><p>Tap the button twice, then press and hold it. This erases your custom modes. Then switch the light on once, because Bluetooth stays off until you do.</p></details>
   <details><summary>Why is my Cliq light showing solid blue?</summary><p>We haven’t found an official explanation. Unplug it first, in case it’s a charging light. Then turn off Bluetooth on every phone or tablet that has used it, in case one is still connected.</p></details>
   <details><summary>Why couldn’t the old app find my light?</summary><p>The old apps hid lights that were paired to a different phone. Connect here and choose <b>Clear phone pairing</b>, or factory reset the light.</p></details>
-  <details><summary>Can I install it or use it offline?</summary><p>Yes. Choose <b>Install app</b> or <b>Add to Home screen</b> in your browser. There’s no account.</p></details>
+  <details><summary>Can I install it or use it offline?</summary><p>Yes, on Android and computers. In Chrome or Edge, open the browser’s menu and choose <b>Install</b> or <b>Add to Home screen</b>. It then works offline. On iPhone and iPad, bookmark it in Bluefy instead.</p></details>
   <details><summary>Can it update the light’s firmware?</summary><p>No, on purpose. The original update server no longer answers, so starting an update could leave the light stuck.</p></details>
   <p class="hint">Early version, tested on a simulated light but not yet on a real one. <a href="https://github.com/alekslinde/cliq-cliq-hooray/issues/new/choose">Tell us how yours did</a>.</p>
   <p class="hint">Unofficial and open source. Not affiliated with Hauteworks or Smart Bike Lights. <a href="https://github.com/alekslinde/cliq-cliq-hooray">Source code</a></p>

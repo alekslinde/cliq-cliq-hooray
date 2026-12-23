@@ -21,8 +21,9 @@ It does not update firmware, on purpose: the original update server no longer an
 
 | Device | Use |
 |---|---|
-| Android, Windows, macOS, ChromeOS | Chrome or Edge |
-| iPhone, iPad | Bluefy |
+| Android | Chrome, Edge or Samsung Internet |
+| Windows, macOS, ChromeOS | Chrome or Edge |
+| iPhone, iPad | [Bluefy](https://apps.apple.com/app/bluefy-web-ble-browser/id1492822055) (Safari, Chrome, Edge and Firefox can't use Bluetooth there) |
 
 ## Development
 

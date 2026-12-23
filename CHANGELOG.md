@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Clearer instructions for iPhone, iPad and Android, with a direct link to Bluefy.
 
 ## 0.1.0
 - Initial release: connect, clear pairing, factory reset, rename, and edit modes on Cliq and Rayo tail lights.

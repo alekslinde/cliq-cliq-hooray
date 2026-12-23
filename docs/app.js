@@ -148,7 +148,9 @@ async function begin(name) {
   old = P.looksOld(bytes);
   show(bytes);
   $('lightname').textContent = name;
-  $('connect').hidden = $('copylink').hidden = !demo;
+  const needsBluefy = ios && !navigator.bluetooth;
+  $('connect').hidden = !demo || needsBluefy;
+  $('bluefy').hidden = !demo || !needsBluefy;
   for (const id of ['power', 'disconnect', 'batteryRow', 'own']) $(id).hidden = demo;
   $('copylink').hidden = !demo || !!navigator.bluetooth;
   $('hint').textContent = demo ? 'Try it out, then connect your light to use it for real.' : 'Changes save to the light straight away.';
@@ -274,9 +276,14 @@ $('ask').onclose = run(async () => {
 $('copylog').onclick = run(() => navigator.clipboard.writeText($('log').textContent), 'Log copied');
 $('copylink').onclick = run(() => navigator.clipboard.writeText(location.href), 'Link copied');
 
+// iPadOS calls itself a Mac, but Macs have no touch screen.
 const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent));
+const android = /Android/.test(navigator.userAgent);
 const noBluetooth = ios
-  ? 'Apple’s browsers can’t use Bluetooth on web pages. Open this page in the free Bluefy browser instead.'
-  : 'This browser can’t use Bluetooth. Open this page in Chrome or Edge on Android or a computer.';
+  ? 'Browsers on iPhone and iPad can’t use Bluetooth. Open this page in Bluefy instead.'
+  : android
+    ? 'This browser can’t use Bluetooth. Open this page in Chrome, Edge or Samsung Internet.'
+    : 'This browser can’t use Bluetooth. Open this page in Chrome or Edge.';
+if (!navigator.bluetooth && (ios || android)) $(ios ? 'helpios' : 'helpandroid').open = true;
 pretend(navigator.bluetooth ? 'Turn your light on and keep it close.' : noBluetooth);
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
