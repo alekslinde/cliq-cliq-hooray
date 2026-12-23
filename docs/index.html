@@ -32,13 +32,16 @@
 
 <main id="app">
   <div class="stage">
-    <div class="top"><b id="lightname">Not connected</b><span id="batteryRow" hidden>Battery <b id="battery">…</b></span></div>
+    <div class="dock">
+    <div class="top"><b id="lightname">Not connected</b><span id="batteryRow" hidden><span class="wide">Battery </span><b id="battery">…</b></span></div>
     <div class="light" id="light3d" role="group" aria-label="Choose an LED"><button class="led" id="led0" data-i="0"></button><button class="led" id="led1" data-i="1"></button><button class="led" id="led2" data-i="2"></button></div>
-    <button id="connect" class="main">Connect my light</button>
-    <a id="bluefy" class="button main" href="https://apps.apple.com/app/bluefy-web-ble-browser/id1492822055" hidden>Get Bluefy (free)</a>
+    <button id="connect" class="main">Connect<span class="wide"> my light</span></button>
+    <a id="bluefy" class="button main" href="https://apps.apple.com/app/bluefy-web-ble-browser/id1492822055" hidden>Get Bluefy<span class="wide"> (free)</span></a>
     <button id="power" aria-pressed="false" hidden>Light on</button>
     <p id="msg" class="msg" role="status"></p>
-    <div class="row mid"><button id="undo" disabled>Undo</button><button id="disconnect" hidden>Disconnect</button><button id="copylink" hidden>Copy page link</button></div>
+    <button id="undo" disabled>Undo</button>
+    </div>
+    <div class="row mid" id="more"><button id="disconnect" hidden>Disconnect</button><button id="copylink" hidden>Copy page link</button></div>
   </div>
   <div class="controls">
     <section>

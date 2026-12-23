@@ -1,5 +1,5 @@
 // Network first, so updates arrive; cache second, so the app survives without a network or this website.
-const CACHE = 'cliq-cliq-hooray-v3';
+const CACHE = 'cliq-cliq-hooray-v4';
 const FILES = ['./', 'app.js', 'protocol.js', 'style.css', 'icon.svg', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys()
