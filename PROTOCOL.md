@@ -1,6 +1,6 @@
 # Cliq / Rayo tail light: Bluetooth protocol
 
-Source: static analysis of the Android apps HauteGrid/SmartGrid 3.0.5 (`rayo.hauteworks.com`) and SBL Plus (`com.sblplus`). The framing code is identical in both. Nothing here has been tested on a physical light yet.
+Source: static analysis of the Android apps HauteGrid/SmartGrid 3.0.5 (`rayo.hauteworks.com`) and SBL Plus (`com.sblplus`). The framing code is identical in both. The app built on it has connected to and worked with one physical light, but not every command below has been checked individually on hardware.
 
 ## Transport
 Bluetooth LE, Nordic UART Service. The app does no bonding, PIN or encryption step.

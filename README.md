@@ -6,7 +6,7 @@
 
 Runs in the browser over Web Bluetooth. No account, no server, works offline once installed.
 
-> **Early version.** Built by analysing the original Android apps and tested on a simulated light, not yet confirmed on a real one. [Light reports](https://github.com/alekslinde/cliq-cliq-hooray/issues/new/choose) are very welcome.
+> **Confirmed working on a real light.** Built by analysing the original Android apps. Models and firmware vary, so [light reports](https://github.com/alekslinde/cliq-cliq-hooray/issues/new/choose) are very welcome.
 
 ## What it does
 

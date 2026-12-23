@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- First confirmed connection to a real light.
 - Calmer look: neutral colours, softer and slower animations.
 - Clearer instructions for iPhone, iPad and Android, with a direct link to Bluefy.
 
